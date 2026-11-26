@@ -11,11 +11,11 @@ public class Instrument {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    @Column(name = "name", length = 16)
+    @Column(name = "name", length = 16, nullable = false)
     private String name;
 
-    @Column(name = "type", length = 16)
-    private String type;
+    @Column(name = "type", length = 16, nullable = false)
+    private String type; // Сделать класс для типов или отказаться
 
     public Instrument(String name, String type) {
         this.name = name;

@@ -10,7 +10,7 @@ public class Genre {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    @Column(name = "name", length = 16)
+    @Column(name = "name", length = 16, nullable = false)
     private String name;
 
     public Genre(String name) {

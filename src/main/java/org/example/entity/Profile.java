@@ -14,13 +14,13 @@ public abstract class Profile {
     @GeneratedValue(strategy = GenerationType.UUID)
     protected UUID id;
 
-    @Column(name = "owner", length = 64)
+    @Column(name = "owner", length = 64, nullable = false)
     protected String owner;
 
-    @Column(name = "name", length = 32)
+    @Column(name = "name", length = 32, nullable = false)
     protected String name;
 
-    @Column(name = "description", length = 256)
+    @Column(name = "description", length = 256, nullable = true)
     protected String description;
 
     @ElementCollection
