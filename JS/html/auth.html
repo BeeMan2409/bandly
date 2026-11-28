@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Логин / Регистрация</title>
+    <style>
+        /* Немного CSS, чтобы было красиво и по центру */
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f0f2f5; margin: 0; }
+        .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 300px; }
+        h2 { text-align: center; margin-top: 0; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #0056b3; }
+        .link { text-align: center; margin-top: 15px; font-size: 14px; }
+        .link a { color: #007bff; text-decoration: none; cursor: pointer; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Форма Логина -->
+        <div id="loginForm">
+            <h2>Вход</h2>
+            <input type="email" id="loginEmail" placeholder="Email" required>
+            <input type="password" id="loginPassword" placeholder="Пароль" required>
+            <button id="loginBtn">Войти</button>
+            <div class="link">Нет аккаунта? <a id="showRegister">Зарегистрироваться</a></div>
+        </div>
+
+        <!-- Форма Регистрации (скрыта по умолчанию) -->
+        <div id="registerForm" class="hidden">
+            <h2>Регистрация</h2>
+            <input type="text" id="regName" placeholder="Имя" required>
+            <input type="email" id="regEmail" placeholder="Email" required>
+            <input type="password" id="regPassword" placeholder="Пароль" required>
+            <button id="registerBtn">Создать аккаунт</button>
+            <div class="link">Уже есть аккаунт? <a id="showLogin">Войти</a></div>
+        </div>
+    </div>
+
+    <!-- Подключаем наш JS -->
+    <script src="D:/javaprojects/bandly/JS/js/Auth.js"></script>
+</body>
+</html>
