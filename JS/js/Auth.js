@@ -1,3 +1,6 @@
+import { reg } from "./Rest.js";
+import { log } from "./Rest.js";
+
 // 1. Находим все элементы на странице по их ID
 const loginForm = document.getElementById('loginForm');
 const registerForm = document.getElementById('registerForm');
@@ -21,11 +24,26 @@ showLoginLink.addEventListener('click', () => {
 // 3. Обработка кнопки "Войти"
 loginBtn.addEventListener('click', () => {
     // Получаем значения из полей
-    const email = document.getElementById('loginEmail').value;
+    const login = document.getElementById('loginLogin').value;
     const password = document.getElementById('loginPassword').value;
 
-    if (!email || !password) {
+    if (!login || !password) {
         alert("Пожалуйста, заполните все поля!");
+        return;
+    }
+
+    const response = log(login, password);
+    console.log("Попытка входа:", login, password);
+    console.log('Успех');
+});
+
+// 4. Обработка кнопки "Зарегистрироваться"
+registerBtn.addEventListener('click', () => {
+    const name = document.getElementById('regName').value;
+    const password = document.getElementById('regPassword').value;
+
+    if (!name || !password) {
+        alert("Заполните все поля для регистрации!");
         return;
     }
 
@@ -34,23 +52,13 @@ loginBtn.addEventListener('click', () => {
         return;
     }
 
-    // В реальном проекте здесь был бы fetch() запрос к вашему серверу на Java
-    console.log("Попытка входа:", email, password);
-    alert(`Добро пожаловать, ${email}!`);
-});
-
-// 4. Обработка кнопки "Зарегистрироваться"
-registerBtn.addEventListener('click', () => {
-    const name = document.getElementById('regName').value;
-    const email = document.getElementById('regEmail').value;
-    const password = document.getElementById('regPassword').value;
-
-    if (!name || !email || !password) {
-        alert("Заполните все поля для регистрации!");
+    if (name.length > 32) {
+        alert("Логин не должен содержать более 32 символов")
         return;
     }
 
-    console.log("Регистрация нового пользователя:", { name, email, password });
+    console.log("Регистрация нового пользователя:", { name, password });
+    const response = reg(name, password);
     alert(`Аккаунт для ${name} успешно создан!`);
     
     // Возвращаем пользователя на форму входа

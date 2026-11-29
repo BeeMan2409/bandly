@@ -10,8 +10,18 @@ public class Logger {
 
     public Logger(){}
 
-    void log(String mes){
-        System.out.println(mes);
+    public void log(String mes){
+        textFormatting.info(mes);
+        logs.add(mes);
+    }
+
+    public void warn(String mes){
+        textFormatting.warning(mes);
+        logs.add(mes);
+    }
+
+    public void alert(String mes){
+        textFormatting.red(mes);
         logs.add(mes);
     }
 }
