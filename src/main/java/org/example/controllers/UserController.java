@@ -30,7 +30,7 @@ public class UserController {
     }
 
     @GetMapping("/users/{id}")
-    public Optional<User> search(@RequestParam UUID id){
+    public Optional<User> search(@PathVariable UUID id){
         return service.search(id);
     }
 
@@ -40,7 +40,7 @@ public class UserController {
     }
 
     @DeleteMapping("/users/{id}")
-    public Optional<User> delete(@RequestParam UUID id){
+    public Optional<User> delete(@PathVariable UUID id){
         return service.delete(id);
     }
 

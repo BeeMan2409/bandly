@@ -32,9 +32,11 @@ loginBtn.addEventListener('click', () => {
         return;
     }
 
-    const response = log(login, password);
     console.log("Попытка входа:", login, password);
+    const response = log(login, password);
+    localStorage.setItem('isLoggedIn', 'true');
     console.log('Успех');
+    window.location.href = 'main.html';
 });
 
 // 4. Обработка кнопки "Зарегистрироваться"
@@ -59,7 +61,9 @@ registerBtn.addEventListener('click', () => {
 
     console.log("Регистрация нового пользователя:", { name, password });
     const response = reg(name, password);
-    alert(`Аккаунт для ${name} успешно создан!`);
+    console.log("Успех регистрации");
+    window.location.href = 'main.html';
+    localStorage.setItem('isLoggedIn', 'true');
     
     // Возвращаем пользователя на форму входа
     registerForm.classList.add('hidden');
