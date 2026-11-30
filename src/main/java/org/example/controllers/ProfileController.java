@@ -4,6 +4,8 @@ import org.example.entity.Profile;
 import org.example.dto.ProfileDto;
 import org.example.services.ProfileService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -25,9 +27,16 @@ public class ProfileController {
         return service.search(id);
     }
 
-    @DeleteMapping("/profiles/{id}")
-    void delete(@PathVariable UUID id){
-        service.delete(id);
+    @DeleteMapping("/profiles")
+    public ResponseEntity<ProfileDto.ProfileDeleteRequest> delete(@RequestBody ProfileDto.ProfileDeleteRequest request){
+        Optional<Profile> profileOpt = service.search(request.getProfileId());
+        if (profile.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+        Profile profile = profileOpt.get();
+        if (profile.getOwner().equals(request.getUserId())){
+            return ;
+        }
     }
 
     @PostMapping("/profiles")
