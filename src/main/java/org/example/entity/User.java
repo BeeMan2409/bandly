@@ -1,5 +1,6 @@
 package org.example.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -19,19 +20,40 @@ public class User {
     @Column(name = "tg", length = 33, nullable = true)
     private String tg;
 
-    @Column(name = "name", length = 32, nullable = false)
+    @Column(name = "name", length = 32, nullable = false, unique = true)
     private String name;
 
     @Column(name = "password", length = 80, nullable = false)
     private String password;
 
+    @JsonIgnore
     @ElementCollection
     private List<Profile> profiles;
 
     public User(){}
 
-    public User(String tg, String name) {
-        this.tg = tg;
+    public User(String name, String password){
         this.name = name;
+        this.password = password;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public String getTg() {
+        return tg;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public List<Profile> getProfiles() {
+        return profiles;
     }
 }
