@@ -12,10 +12,8 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(name = "id", nullable = false, unique = true)
     private UUID id;
-
-    @Column(name = "login", length = 16, nullable = false)
-    private String login;
 
     @Column(name = "tg", length = 33, nullable = true)
     private String tg;

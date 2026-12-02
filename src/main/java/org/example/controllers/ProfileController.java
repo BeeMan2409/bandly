@@ -1,5 +1,6 @@
 package org.example.controllers;
 
+import org.example.dto.UserDto;
 import org.example.entity.Profile;
 import org.example.dto.ProfileDto;
 import org.example.services.ProfileService;
@@ -28,15 +29,16 @@ public class ProfileController {
     }
 
     @DeleteMapping("/profiles")
-    public ResponseEntity<ProfileDto.ProfileDeleteRequest> delete(@RequestBody ProfileDto.ProfileDeleteRequest request){
+    public ResponseEntity<ProfileDto.DeleteSuccessful> delete(@RequestBody ProfileDto.ProfileDeleteRequest request){
         Optional<Profile> profileOpt = service.search(request.getProfileId());
-        if (profile.isEmpty()) {
+        if (profileOpt.isEmpty()) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
         Profile profile = profileOpt.get();
         if (profile.getOwner().equals(request.getUserId())){
-            return ;
+            return ResponseEntity.ok(ProfileDto.DeleteSuccessful.from(profile));
         }
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
     }
 
     @PostMapping("/profiles")

@@ -1,5 +1,7 @@
 package org.example.dto;
 
+import org.example.entity.Profile;
+
 import java.util.UUID;
 
 public class ProfileDto {
@@ -40,6 +42,18 @@ public class ProfileDto {
 
         public void setProfileId(UUID profileId) {
             this.profileId = profileId;
+        }
+    }
+
+    public static class DeleteSuccessful{
+        private UUID id;
+
+        public DeleteSuccessful(UUID id){
+            this.id = id;
+        }
+
+        public static DeleteSuccessful from(Profile profile){
+            return new DeleteSuccessful(profile.getId());
         }
     }
 

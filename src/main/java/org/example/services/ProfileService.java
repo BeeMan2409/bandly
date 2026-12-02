@@ -46,7 +46,6 @@ public class ProfileService {
             case BAND ->new Band();
         };
         profile.setName(dto.getName());
-        profile.setDescription(dto.getDescription());
         profile.setOwner(dto.getOwner());
         db.save(profile);
         return profile;

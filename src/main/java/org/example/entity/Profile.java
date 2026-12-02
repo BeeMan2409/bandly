@@ -12,6 +12,7 @@ public abstract class Profile {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(name = "id", nullable = false, unique = true)
     protected UUID id;
 
     @Column(name = "owner", length = 64, nullable = false)
