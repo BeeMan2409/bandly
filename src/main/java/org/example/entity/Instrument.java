@@ -14,11 +14,22 @@ public class Instrument {
     @Column(name = "name", length = 16, nullable = false)
     private String name;
 
-    @Column(name = "type", length = 16, nullable = false)
-    private String type; // Сделать класс для типов или отказаться
+//    @Column(name = "type", length = 16, nullable = false)
+//    private String type; // Сделать класс для типов или отказаться // Устаревший код
 
     public Instrument(String name, String type) {
         this.name = name;
-        this.type = type;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 }

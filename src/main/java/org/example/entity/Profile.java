@@ -24,6 +24,12 @@ public abstract class Profile {
     @Column(name = "description", length = 256, nullable = true)
     protected String description;
 
+    @Column(name = "instrument", nullable = true)
+    protected Instrument instrument;
+
+    @Column(name = "genre", nullable = true)
+    protected Genre genre;
+
     @ElementCollection
     private List<Instrument> instrument;
 
@@ -56,6 +62,22 @@ public abstract class Profile {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public Genre getGenre() {
+        return genre;
+    }
+
+    public void setGenre(Genre genre) {
+        this.genre = genre;
+    }
+
+    public Instrument getInstrument() {
+        return instrument;
+    }
+
+    public void setInstrument(Instrument instrument) {
+        this.instrument = instrument;
     }
 
     public Profile(){}

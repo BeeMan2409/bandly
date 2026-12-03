@@ -1,8 +1,13 @@
 package org.example.dto;
 
+import org.example.entity.Genre;
+import org.example.entity.Instrument;
 import org.example.entity.Profile;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 public class ProfileDto {
 
@@ -54,6 +59,44 @@ public class ProfileDto {
 
         public static DeleteSuccessful from(Profile profile){
             return new DeleteSuccessful(profile.getId());
+        }
+    }
+
+    public static class ShortInfo{
+        private String genre;
+        private String instrument;
+
+        public ShortInfo(){}
+
+        public ShortInfo(String genre, String instrument) {
+            this.genre = genre;
+            this.instrument = instrument;
+        }
+
+        public String getGenre() {
+            return genre;
+        }
+
+        public void setGenre(String genre) {
+            this.genre = genre;
+        }
+
+        public String getInstrument() {
+            return instrument;
+        }
+
+        public void setInstrument(String instrument) {
+            this.instrument = instrument;
+        }
+
+        public static ShortInfo from(Profile profile){
+            return new ShortInfo(profile.getGenre().getName(), profile.getInstrument().getName());
+        }
+
+        public static List<ShortInfo> fromList(List<Profile> profiles){
+            return profiles.stream()
+                    .map(ShortInfo::from)
+                    .collect(Collectors.toList());
         }
     }
 

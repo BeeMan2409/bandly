@@ -1,6 +1,7 @@
 package org.example.controllers;
 
 import org.example.dto.UserDto;
+import org.example.entity.Instrument;
 import org.example.entity.Profile;
 import org.example.dto.ProfileDto;
 import org.example.services.ProfileService;
@@ -9,9 +10,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.lang.reflect.Array;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @RestController
 public class ProfileController {
@@ -49,5 +53,15 @@ public class ProfileController {
     @GetMapping("/profiles")
     public List<Profile> getAll(){
         return service.getAll();
+    }
+
+    @GetMapping("/profiles/filter/{inst}/{gen}")
+    public List<ProfileDto.ShortInfo> getFilterAll(@PathVariable String inst, @PathVariable String gen){
+        List<Profile> profiles = service.getAll();
+        List<Profile> filterProfiles = profiles.stream()
+                .filter(profile -> profile.getInstrument().getName().equals(inst))
+                .filter(profile -> profile.getGenre().getName().equals(gen))
+                .collect(Collectors.toList());
+        return ProfileDto.ShortInfo.fromList(filterProfiles);
     }
 }
