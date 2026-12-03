@@ -31,7 +31,7 @@ public abstract class Profile {
     protected Genre genre;
 
     @ElementCollection
-    private List<Instrument> instrument;
+    private List<Instrument> instruments;
 
     @ElementCollection
     private List<Genre> genres;
