@@ -64,4 +64,20 @@ public class ProfileController {
                 .collect(Collectors.toList());
         return ProfileDto.ShortInfo.fromList(filterProfiles);
     }
+
+    @GetMapping("/profiles/filter/{inst}")
+    public List<ProfileDto.ShortInfo> getFiletAllInst(@PathVariable String inst){
+        List<Profile> filterProfiles = service.getAll().stream()
+                .filter(profile -> profile.getInstrument().getName().equals(inst))
+                .collect(Collectors.toList());
+        return ProfileDto.ShortInfo.fromList(filterProfiles);
+    }
+
+    @GetMapping("/profiles/filter/{genre}")
+    public List<ProfileDto.ShortInfo> getFiletAllGenre(@PathVariable String genre){
+        List<Profile> filterProfiles = service.getAll().stream()
+                .filter(profile -> profile.getGenre().getName().equals(genre))
+                .collect(Collectors.toList());
+        return ProfileDto.ShortInfo.fromList(filterProfiles);
+    }
 }
