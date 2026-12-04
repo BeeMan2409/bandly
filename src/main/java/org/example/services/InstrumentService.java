@@ -27,7 +27,7 @@ public class InstrumentService {
     }
 
     public Instrument create(InstrumentDto.InstrumentCreateRequest instrumentCreateRequest){
-        Instrument instrument = new Instrument(instrumentCreateRequest.getName(), instrumentCreateRequest.getType());
+        Instrument instrument = new Instrument(instrumentCreateRequest.getName());
         db.save(instrument);
         return instrument;
     }

@@ -17,6 +17,7 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 public class ProfileController {
 
@@ -46,8 +47,8 @@ public class ProfileController {
     }
 
     @PostMapping("/profiles")
-    Profile create(@RequestBody ProfileDto.ProfileCreateRequest profileDto){
-        return service.create(profileDto);
+    public ResponseEntity<Profile> create(@RequestBody ProfileDto.ProfileCreateRequest profileDto){
+        return ResponseEntity.ok(service.create(profileDto));
     }
 
     @GetMapping("/profiles")

@@ -16,7 +16,7 @@ public abstract class Profile {
     protected UUID id;
 
     @Column(name = "owner", length = 64, nullable = false)
-    protected String owner;
+    protected UUID owner;
 
     @Column(name = "name", length = 32, nullable = false)
     protected String name;
@@ -24,10 +24,12 @@ public abstract class Profile {
     @Column(name = "description", length = 256, nullable = true)
     protected String description;
 
-    @Column(name = "instrument", nullable = true)
+    @ManyToOne
+    @JoinColumn(name = "instrument")
     protected Instrument instrument;
 
-    @Column(name = "genre", nullable = true)
+    @ManyToOne
+    @JoinColumn(name = "genre")
     protected Genre genre;
 
     @ElementCollection
@@ -40,11 +42,11 @@ public abstract class Profile {
         return id;
     }
 
-    public String getOwner() {
+    public UUID getOwner() {
         return owner;
     }
 
-    public void setOwner(String owner) {
+    public void setOwner(UUID owner) {
         this.owner = owner;
     }
 

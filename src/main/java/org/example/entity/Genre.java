@@ -13,6 +13,9 @@ public class Genre {
     @Column(name = "name", length = 16, nullable = false)
     private String name;
 
+    public Genre() {
+    }
+
     public Genre(String name) {
         this.name = name;
     }

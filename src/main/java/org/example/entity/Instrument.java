@@ -17,7 +17,11 @@ public class Instrument {
 //    @Column(name = "type", length = 16, nullable = false)
 //    private String type; // Сделать класс для типов или отказаться // Устаревший код
 
-    public Instrument(String name, String type) {
+
+    public Instrument() {
+    }
+
+    public Instrument(String name) {
         this.name = name;
     }
 

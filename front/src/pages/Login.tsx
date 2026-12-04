@@ -23,8 +23,9 @@ export default function Login() {
         throw new Error('Неверный логин или пароль');
       }
 
+      const data = await response.json();
       // Если успех:
-      localStorage.setItem('userName', name);
+      localStorage.setItem('userID', data.id);
       
       // ПЕРЕХОД НА ГЛАВНУЮ (или на профиль)
       navigate('/'); // <-- Переходим на главную страницу (Home.tsx)

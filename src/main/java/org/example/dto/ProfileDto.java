@@ -14,17 +14,17 @@ public class ProfileDto {
     public static class ProfileCreateRequest{
         private String name;
         public enum Type { MUSICIAN, BAND }
-        private Type profileType;
-        private String owner;
+        private Type type;
+        private UUID owner;
 
         public ProfileCreateRequest(){}
 
         public String getName() {return name;}
-        public Type getType() {return profileType;}
-        public String getOwner() {return owner;}
+        public Type getType() {return type;}
+        public UUID getOwner() {return owner;}
         public void setName(String name) {this.name = name;}
-        public void setType(Type type) {this.profileType = type;}
-        public void setOwner(String owner) {this.owner = owner;}
+        public void setType(Type type) {this.type = type;}
+        public void setOwner(UUID owner) {this.owner = owner;}
     }
 
     public static class ProfileDeleteRequest{
